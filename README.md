@@ -1,5 +1,7 @@
 # Talking Shorts
 
+The [Shorts editing guide](talking-shorts/references/shorts-shot-evidence.md) and [timestamped shot index](talking-shorts/references/shorts-shot-evidence.csv) cover 280 frame observations across 14 creators, selected from 280 YouTube Shorts.
+
 An editing skill for English and Telugu vertical videos. Bring a topic, script, or raw footage. Choose a production style or remix two, then work from a recordable script to an edited preview.
 
 [Style gallery](#style-gallery) · [Install](#install) · [Sample project](#sample-project) · [Repository contents](#repository-contents)
