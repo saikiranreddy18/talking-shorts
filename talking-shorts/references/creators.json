@@ -1,0 +1,171 @@
+{
+  "niches": {
+    "tech-ai": {
+      "label": "Tech & AI news",
+      "creators": [
+        "varun-mayya",
+        "vaibhav-sisinty"
+      ]
+    },
+    "finance-business": {
+      "label": "Finance & business",
+      "creators": [
+        "finance-with-sharan"
+      ]
+    },
+    "telugu-explainers": {
+      "label": "Telugu explainers (money, govt, utility)",
+      "creators": [
+        "kowshik-maridi"
+      ]
+    },
+    "education-science": {
+      "label": "Education & science",
+      "creators": [
+        "aevy-tv",
+        "telugu-geeks"
+      ]
+    },
+    "news-geopolitics": {
+      "label": "News & geopolitics",
+      "creators": [
+        "firstpost-vantage",
+        "bisbo-telugu"
+      ]
+    },
+    "history-mysteries": {
+      "label": "History & mysteries",
+      "creators": [
+        "epimetheus",
+        "prem-talks"
+      ]
+    },
+    "travel": {
+      "label": "Travel",
+      "creators": [
+        "tanya-khanijow",
+        "uma-telugu-traveller"
+      ]
+    },
+    "health-lifestyle": {
+      "label": "Health & lifestyle",
+      "creators": [
+        "satvic-movement",
+        "dr-pal"
+      ]
+    }
+  },
+  "creators": {
+    "varun-mayya": {
+      "name": "Varun Mayya",
+      "handle": "@VarunMayya",
+      "language": "English",
+      "studied": 63,
+      "style": "mono",
+      "look": "News desk: hard cuts every ~1.4 s, line-art explainers on black, inverted article highlights, music bed",
+      "hook": "split (top: subject visual or 2-word title, bottom: speaker) for the first 2-4 s",
+      "body": "mostly cutaways every 2-3 s (broll, article with highlight, diagram, counter, gauge, title-word, chapter numbers); in selfie mode keep the face and pop cards 'above-head' instead",
+      "captions": "chip on every phrase (yellow; white on selfies)",
+      "end": "speaker full frame for the closing line, no end card",
+      "pace_s": 2.5,
+      "max_cutaway": 12,
+      "sfx": false
+    },
+    "vaibhav-sisinty": {
+      "name": "Vaibhav Sisinty",
+      "handle": "@VaibhavSisinty",
+      "language": "English",
+      "studied": 51,
+      "style": "editorial",
+      "look": "Persistent split screen, labelled source panels, serif captions, orange accents, voice only",
+      "hook": "split: the subject's footage in orange brackets on top, claim in captions",
+      "body": "split stays; top alternates footage (frame:true) and highlighted source pages, each with a '● SOURCE' label, pushing in from the right; 1-2 held quotes",
+      "captions": "sans over footage with orange serif accent word; italic serif over text panels",
+      "end": "full-frame close-up with two-level caption, then labelled end card",
+      "pace_s": 4,
+      "max_cutaway": 6,
+      "sfx": false,
+      "accent": "#E8875A"
+    },
+    "finance-with-sharan": {
+      "name": "Finance With Sharan",
+      "handle": "@financewithsharan",
+      "language": "English",
+      "studied": 35,
+      "style": "print",
+      "look": "Print magazine: cream+red editorial or beige+blue data, follow card ending, music bed",
+      "hook": "headline bar (2 lines, one coloured keyword) held across the whole Short",
+      "body": "speaker, then a full-frame infographic every 3-5 s: waffle, donut, bars, counter, article with highlight, logos",
+      "captions": "plain white sentence fragments with shadow",
+      "end": "endcard: 'WATCH FULL VIDEO ON YOUTUBE' + thumbnail + 'LINK IN BIO'",
+      "pace_s": 4,
+      "max_cutaway": 6,
+      "sfx": false
+    },
+    "kowshik-maridi": {
+      "name": "Kowshik Maridi",
+      "handle": "@KowshikMaridi",
+      "language": "Telugu",
+      "studied": 31,
+      "style": "utility-te",
+      "look": "Telugu utility: word-pop condensed headlines, speaker shrinks to corner over cards, music bed",
+      "hook": "Telugu headline bar on top + first pop-in card within 1 s",
+      "body": "speaker stays; cards/logos/articles pop 'beside' or 'above-head' every 2-3 s; yellow fact boxes for amounts, dates, deadlines; phone frame for app steps",
+      "captions": "none; impact headlines, maths and highlighted docs",
+      "end": "endcard: Telugu headline poster + subscribe line",
+      "pace_s": 2.5,
+      "max_cutaway": 4,
+      "sfx": false
+    },
+    "aevy-tv": {
+      "name": "Aevy TV",
+      "language": "English",
+      "studied": 0
+    },
+    "telugu-geeks": {
+      "name": "Telugu Geeks",
+      "language": "Telugu",
+      "studied": 0
+    },
+    "firstpost-vantage": {
+      "name": "Firstpost (Vantage)",
+      "language": "English",
+      "studied": 0
+    },
+    "bisbo-telugu": {
+      "name": "Bisbo Telugu",
+      "language": "Telugu",
+      "studied": 0
+    },
+    "epimetheus": {
+      "name": "Epimetheus",
+      "language": "English",
+      "studied": 0
+    },
+    "prem-talks": {
+      "name": "Prem Talks",
+      "language": "Telugu",
+      "studied": 0
+    },
+    "tanya-khanijow": {
+      "name": "Tanya Khanijow",
+      "language": "English",
+      "studied": 0
+    },
+    "uma-telugu-traveller": {
+      "name": "Uma Telugu Traveller",
+      "language": "Telugu",
+      "studied": 0
+    },
+    "satvic-movement": {
+      "name": "Satvic Movement",
+      "language": "English",
+      "studied": 0
+    },
+    "dr-pal": {
+      "name": "Dr. Pal",
+      "language": "English",
+      "studied": 0
+    }
+  }
+}
