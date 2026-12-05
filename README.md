@@ -13,32 +13,40 @@ An editing skill for English and Telugu vertical videos. Bring a topic, script, 
 
 ## Style gallery
 
-These original preview stills illustrate framing, graphics, and caption zones. Individual creator names identify the reference techniques. The gallery uses illustrative layouts and generated art in place of creator footage. A still illustrates composition and the project plan documents timing.
+Each image is a still extracted from the linked source video at the indicated time. Source stills retain the original footage and graphics. The creator names identify the reference examples.
 
 | Nate Herk | Nick Automates | Cleo Abram |
 | :---: | :---: | :---: |
-| ![Nate Herk. Live result, input, decisive click, and proof.](docs/style-previews/nate-herk-style.png) | ![Nick Automates. Source and presenter with a synchronized detail highlight.](docs/style-previews/nick-automates-style.png) | ![Cleo Abram. Animated scale reveal with a clear visual anchor.](docs/style-previews/cleo-abram-style.png) |
-| Live result, input, decisive click, and proof. | Source and presenter with a synchronized detail highlight. | Animated scale reveal with a clear visual anchor. |
+| [![Gameplay above the presenter during the setup.](docs/style-previews/nate-herk-style.jpg)](https://www.youtube.com/watch?v=QTJIj5Zb-Cc&t=9s) | [![Repository evidence above the presenter, with a shared blue accent.](docs/style-previews/nick-automates-style.jpg)](https://www.youtube.com/watch?v=ACIHa7A2j9Q&t=9s) | [![A distance marker and threshold above an illustrated Earth.](docs/style-previews/cleo-abram-style.jpg)](https://www.youtube.com/watch?v=OJEI3qtV7RA&t=9s) |
+| Gameplay above the presenter during the setup. [9s](https://www.youtube.com/watch?v=QTJIj5Zb-Cc&t=9s) | Repository evidence above the presenter, with a shared blue accent. [9s](https://www.youtube.com/watch?v=ACIHa7A2j9Q&t=9s) | A distance marker and threshold above an illustrated Earth. [9s](https://www.youtube.com/watch?v=OJEI3qtV7RA&t=9s) |
 
 | Varun Mayya | Vaibhav Sisinty | Finance With Sharan |
 | :---: | :---: | :---: |
-| ![Varun Mayya. Tech news with a headline, context, and a flow graphic.](docs/style-previews/varun-mayya-style.png) | ![Vaibhav Sisinty. Editorial source framing and a highlighted claim.](docs/style-previews/vaibhav-sisinty-style.png) | ![Finance With Sharan. A worked example with readable units and categories.](docs/style-previews/finance-with-sharan-style.png) |
-| Tech news with a headline, context, and a flow graphic. | Editorial source framing and a highlighted claim. | A worked example with readable units and categories. |
+| [![A full-frame source insert with the relevant passage emphasized.](docs/style-previews/varun-mayya-style.jpg)](https://www.youtube.com/watch?v=T9v_qiZySBQ&t=9s) | [![An application view stacked above the presenter.](docs/style-previews/vaibhav-sisinty-style.jpg)](https://www.youtube.com/watch?v=N5epywT6BIw&t=25s) | [![A growth chart used during a worked example.](docs/style-previews/finance-with-sharan-style.jpg)](https://www.youtube.com/watch?v=C4vQZU3ScMo&t=25s) |
+| A full-frame source insert with the relevant passage emphasized. [9s](https://www.youtube.com/watch?v=T9v_qiZySBQ&t=9s) | An application view stacked above the presenter. [25s](https://www.youtube.com/watch?v=N5epywT6BIw&t=25s) | A growth chart used during a worked example. [25s](https://www.youtube.com/watch?v=C4vQZU3ScMo&t=25s) |
 
 | Kowshik Maridi | Gohar Khan | Vinh Giang |
 | :---: | :---: | :---: |
-| ![Kowshik Maridi. Telugu utility explainer with a phone-first treatment.](docs/style-previews/kowshik-maridi-style.png) | ![Gohar Khan. A tabletop lesson built around each physical cue.](docs/style-previews/gohar-khan-style.png) | ![Vinh Giang. Matched performances with an active side.](docs/style-previews/vinh-giang-style.png) |
-| Telugu utility explainer with a phone-first treatment. | A tabletop lesson built around each physical cue. | Matched performances with an active side. |
+| [![A phone-style credit graphic above the Telugu presenter.](docs/style-previews/kowshik-maridi-style.jpg)](https://www.youtube.com/watch?v=t3-vWEIGrsI&t=9s) | [![An overhead card and paper gauge demonstrate the idea.](docs/style-previews/gohar-khan-style.jpg)](https://www.youtube.com/watch?v=TUPoH3BjrT0&t=16s) | [![Matched performances with color directing attention to the active side.](docs/style-previews/vinh-giang-style.jpg)](https://www.youtube.com/watch?v=tHSxU_cUILo&t=9s) |
+| A phone-style credit graphic above the Telugu presenter. [9s](https://www.youtube.com/watch?v=t3-vWEIGrsI&t=9s) | An overhead card and paper gauge demonstrate the idea. [16s](https://www.youtube.com/watch?v=TUPoH3BjrT0&t=16s) | Matched performances with color directing attention to the active side. [9s](https://www.youtube.com/watch?v=tHSxU_cUILo&t=9s) |
 
 | ByteByteGo | Product in use | Repair macro |
 | :---: | :---: | :---: |
-| ![ByteByteGo. A step-by-step diagram rising from one concrete input.](docs/style-previews/bytebytego-style.png) | ![Product in use. Feature reveal at the moment the product moves.](docs/style-previews/product-in-use-style.png) | ![Repair macro. Close coverage of the contact point.](docs/style-previews/repair-macro-style.png) |
-| A step-by-step diagram rising from one concrete input. | Feature reveal at the moment the product moves. | Close coverage of the contact point. |
+| [![A service-flow diagram with an independent caption lane.](docs/style-previews/bytebytego-style.jpg)](https://www.youtube.com/watch?v=hQUjpbb75eY&t=3s) | [![The Tech Chap shows the interaction in a tight product shot.](docs/style-previews/product-in-use-style.jpg)](https://www.youtube.com/watch?v=6e_1wvJEHqc&t=9s) | [![iFixit frames the exact point where the shell opens.](docs/style-previews/repair-macro-style.jpg)](https://www.youtube.com/watch?v=FTQgGxG6T_w&t=16s) |
+| A service-flow diagram with an independent caption lane. [3s](https://www.youtube.com/watch?v=hQUjpbb75eY&t=3s) | The Tech Chap shows the interaction in a tight product shot. [9s](https://www.youtube.com/watch?v=6e_1wvJEHqc&t=9s) | iFixit frames the exact point where the shell opens. [16s](https://www.youtube.com/watch?v=FTQgGxG6T_w&t=16s) |
 
-| Founder interview | Engineering reveal | Example remix |
-| :---: | :---: | :---: |
-| ![Founder interview. One consequential decision in the speaker’s own words.](docs/style-previews/founder-interview-style.png) | ![Engineering reveal. A prediction followed by a mechanism and a result.](docs/style-previews/engineering-misconception-style.png) | ![Example remix. A live demo that cuts to an animated mechanism.](docs/style-previews/remix-demo-mechanism-style.png) |
-| One consequential decision in the speaker’s own words. | A prediction followed by a mechanism and a result. | A live demo that cuts to an animated mechanism. |
+| Founder interview | Engineering reveal |
+| :---: | :---: |
+| [![Y Combinator frames the speaker wide enough for gestures.](docs/style-previews/founder-interview-style.jpg)](https://www.youtube.com/watch?v=7t-cUDouVkw&t=3s) | [![Veritasium pairs the interview with a graphic explaining the result.](docs/style-previews/engineering-misconception-style.jpg)](https://www.youtube.com/watch?v=EAuscabJPAk&t=48s) |
+| Y Combinator frames the speaker wide enough for gestures. [3s](https://www.youtube.com/watch?v=7t-cUDouVkw&t=3s) | Veritasium pairs the interview with a graphic explaining the result. [48s](https://www.youtube.com/watch?v=EAuscabJPAk&t=48s) |
+
+### Example remix
+
+These two linked source frames show the component techniques for the sample remix. The first demonstrates a real result above the presenter. The second illustrates a change of scale.
+
+| Demo evidence | Animated explanation |
+| :---: | :---: |
+| [![Nate Herk source frame](docs/style-previews/nate-herk-style.jpg)](https://www.youtube.com/watch?v=QTJIj5Zb-Cc&t=9s) | [![Cleo Abram source frame](docs/style-previews/cleo-abram-style.jpg)](https://www.youtube.com/watch?v=OJEI3qtV7RA&t=9s) |
 
 ## Install
 
@@ -67,7 +75,7 @@ Start a new Codex turn and invoke `$talking-shorts`. Script and shot planning wo
 | 8–15 s | “Watch this one go straight into the travel folder.” | Cut to the real run. Hold the folder and filename long enough to read. |
 | 15–19 s | “If it can’t read the store, it goes to review.” | Show the fallback state and let the result hold. |
 
-**Capture list** · One presenter take, one input-to-output screen recording, and one fallback recording with sample data. See the [remix preview](docs/style-previews/remix-demo-mechanism-style.png).
+**Capture list** · One presenter take, one input-to-output screen recording, and one fallback recording with sample data. See the source frames under [Example remix](#example-remix).
 
 ## Repository contents
 
@@ -81,4 +89,4 @@ The 90-shot index records sampled shots or distinct graphic compositions. The br
 
 ## Assets and credits
 
-Check the bundled font and model notices under `talking-shorts/assets/`. The incoming skill credits Pixabay for its sound effects. Use the applicable asset terms when redistributing raw sound files. The gallery stills are illustrative samples.
+Check the bundled font and model notices under `talking-shorts/assets/`. The incoming skill credits Pixabay for its sound effects. Use the applicable asset terms when redistributing raw sound files. Source videos and stills are credited and linked in the gallery.
