@@ -9,6 +9,7 @@ Writes OUT.mp4 (keyframe every frame-second so HyperFrames can seek it) and OUT.
 Transcribe the OUT file afterwards, so word times match the cut video.
 """
 import json, re, subprocess, sys
+from fractions import Fraction
 
 
 def arg(name, default):
@@ -40,7 +41,10 @@ def main():
         parts.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{i}];")
     flt = "".join(parts) + "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
     fps = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", src]).decode().strip()
-    g = round(eval(fps)) if fps else 30
+    try:
+        g = max(1, round(Fraction(fps)))
+    except (ValueError, ZeroDivisionError):
+        g = 30
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src, "-filter_complex", flt, "-map", "[v]", "-map", "[a]",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-g", str(g), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", out], check=True)
     new = sum(b - a for a, b in keep)

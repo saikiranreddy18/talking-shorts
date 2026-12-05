@@ -82,6 +82,7 @@ Start a new Codex turn and invoke `$talking-shorts`. Script and shot planning wo
 - [Skill entry point](talking-shorts/SKILL.md)
 - [Style and Remix](talking-shorts/references/style-and-remix.md)
 - [Premium editor workflow](talking-shorts/references/premium-editor.md)
+- [Multi-take story cut](talking-shorts/references/story-cut.md) for precise source-range selection, mixed footage, and a reusable edit time map.
 - [Nine-domain playbook](talking-shorts/references/domain-editing-playbook.md) and [90-shot coverage index](talking-shorts/references/domain-shot-coverage.md)
 - [Renderer helpers](talking-shorts/scripts/) and [asset notices](talking-shorts/assets/)
 

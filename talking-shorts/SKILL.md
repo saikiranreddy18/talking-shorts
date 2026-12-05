@@ -45,7 +45,7 @@ The user is a creator, not a developer: do the work, ask only for what is truly 
 - No placeholders in the final cut.
 
 ## 5. Edit
-1. Build the story cut from the selected takes. For a single take with long pauses, use `python scripts/cuts.py <raw> <name>_cut.mp4 --gap <seconds>` when automatic silence trimming suits the edit. Preserve intentional beats.
+1. Build the story cut from the selected takes. For multiple clips or an exact set of source ranges, use [the multi-take assembly workflow](references/story-cut.md). For a single take with long pauses, use `python scripts/cuts.py <raw> <name>_cut.mp4 --gap <seconds>` when automatic silence trimming suits the edit. Preserve intentional beats.
 2. Face zone: `python scripts/face_zone.py <name>_cut.mp4`.
 3. Words: `npx hyperframes transcribe <name>_cut.mp4 --model small --language te` (Telugu) or `--model small.en` (English). Fix mis-heard words, and drop the "thank you" Whisper invents over silence.
 4. Plan `<name>_plan.json` (format and types: `references/pattern-library.md`). One beat per idea at the playbook's pace, the playbook's hook, body, captions and ending, `punches`, `captions`, `sfx` and `music` set as the playbook says. Follow the approved edit plan row by row.
