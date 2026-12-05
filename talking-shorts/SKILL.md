@@ -1,6 +1,6 @@
 ---
 name: talking-shorts
-description: Direct and edit premium Telugu or English Shorts from a topic, script, or raw footage. Choose a creator-inspired production style or remix two styles, then develop the explanation, script, shoot plan, captions, animations, and final edit.
+description: Direct and edit premium Telugu or English Shorts from a topic, script, or raw footage. Choose a creator-inspired production style or remix two styles, then develop the explanation, script, shoot plan, captions, animations, and final edit. Learn from supplied reference videos and remember editing feedback and reusable recipes across projects.
 ---
 
 # Talking Shorts
@@ -12,6 +12,10 @@ Use creator references to guide story structure, editing rhythm, and visual tech
 For a new Short, open with **“Do you want to choose a style or remix two styles?”** Use selectable options when available. If the user already gave their style choice or is continuing an edit, carry that choice forward. Follow [Style and Remix](references/style-and-remix.md) to present options, develop the topic into a script, and record the chosen visual rules. Then follow the [premium editor workflow](references/premium-editor.md) through capture, asset requests, footage review, preview, and delivery. For a visual study or shots-only request, use the [shot and animation workflow](references/professional-tech-entertainment.md). For creator research, use the [Shorts study protocol](references/shorts-research.md). For the 14 reference creators, use [observed Shorts shots](references/shorts-shot-evidence.md) to choose composition, caption placement, and editing rhythm. For a close timing match, inspect the relevant source sequence before setting animation cues.
 
 The user is a creator, not a developer: do the work, ask only for what is truly needed, keep replies short. Paths are relative to this skill's folder. Needs Python 3 with `opencv-python-headless`, ffmpeg, Node 18+ and the HyperFrames skills (`npx skills add heygen-com/hyperframes`). Read `/hyperframes` before the first render.
+
+## Learn and remember across projects
+
+At the start of an edit, recall the user's scope, project, and relevant style through [the learning and memory workflow](references/editor-learning.md). Use it to study new reference videos, keep timestamped lessons, and review the rendered edit. Record feedback against the actual render and promote editing decisions with repeatable results into recipes in the same scope.
 
 ## 1. Niche and inspiration creator
 - Use the selected Style or Remix to guide the script and edit. For a named creator outside the catalog, verify the channel and inspect footage before attributing techniques.
@@ -57,9 +61,13 @@ The user is a creator, not a developer: do the work, ask only for what is truly 
 - Sound: `npx hyperframes audio <render> --json` for loudness (about −14 LUFS) and hits landing on the visuals.
 - Open the preview; render once the user approves (`npx hyperframes render -q delivery`).
 
+## 7. Retain what worked
+- Before closing a rendered edit, review the exported MP4 and save one concrete lesson under its project and revision. Use self-reviewed until the user gives feedback. On new feedback, update the matching revision and check any recipe affected by the decision.
+- When the same technique earns explicit approval in two projects, save a reusable recipe with when to use it, the steps, and the playback check. Consult saved recipes in the next project before drafting.
+
 ## Rules
 - Keep graphics away from the face and any hands needed for the demonstration. Use full-frame cutaways when viewers need to read the evidence. Apply `max_cutaway` where a playbook specifies it.
 - Replace the background only for green-screen footage.
 - For evidence beats, use original footage or an attributable source. For explanatory beats, choose a visual treatment that matches the subject, including stylized illustrations or 3D when they clarify the mechanism.
 - Copy the technique (structure, pacing, layouts, kinds of graphics), never the creator's logos, face, voice, catchphrases or show name.
-- Sound in the playbooks was measured from full videos with audio (music bed or voice only, effects or none). Follow it; don't add whooshes a creator doesn't use.
+- Use verified audio cues from the chosen reference when available. Otherwise make sound choices from the brief and test them against the cut.
