@@ -1,5 +1,28 @@
 # Talking Shorts
 
+Two versions of the same skill live in this repo:
+
+| Folder | Use it in | What's inside |
+| --- | --- | --- |
+| [`talking-shorts/`](talking-shorts/) · [zip](talking-shorts-claude.zip) | Claude, Claude Code, Codex | Full skill with fonts, sound effects and the face-detection model. Renders finished video. |
+| [`talking-shorts-gemini/`](talking-shorts-gemini/) · [zip](talking-shorts-gemini.zip) | Gemini (Spark tasks, Gemini app Skills, Gemini CLI, Antigravity) | Same scripts and creator styles, with only the file types Gemini accepts. Sound effects are generated in code, and the face model falls back to OpenCV Haar. See its [README](talking-shorts-gemini/README.md). |
+
+Both include exact layouts for **Nate Herk, Nick Automates, Varun Mayya and Vaibhav Sisinty** (panel, face window, caption and title positions measured from their Shorts), plus style notes for all 14 studied creators in `references/creators/`.
+
+## Samples: raw footage → converted
+
+The same 12-second raw clip, edited by the skill in each of the four exact creator layouts. The words and screenshots are placeholders for testing the layouts.
+
+| Raw footage | Nate Herk style | Nick Automates style | Varun Mayya style | Vaibhav Sisinty style |
+| :---: | :---: | :---: | :---: | :---: |
+| [![raw](docs/samples/raw-footage.jpg)](samples/raw-footage.mp4) | [![nate](docs/samples/nate-herk-converted.jpg)](samples/converted/nate-herk-style.mp4) | [![nick](docs/samples/nick-automates-converted.jpg)](samples/converted/nick-automates-style.mp4) | [![varun](docs/samples/varun-mayya-converted.jpg)](samples/converted/varun-mayya-style.mp4) | [![vaibhav](docs/samples/vaibhav-sisinty-converted.jpg)](samples/converted/vaibhav-sisinty-style.mp4) |
+| [raw-footage.mp4](samples/raw-footage.mp4) | [nate-herk-style.mp4](samples/converted/nate-herk-style.mp4) | [nick-automates-style.mp4](samples/converted/nick-automates-style.mp4) | [varun-mayya-style.mp4](samples/converted/varun-mayya-style.mp4) | [vaibhav-sisinty-style.mp4](samples/converted/vaibhav-sisinty-style.mp4) |
+
+All four side by side: [all-4-creators-grid.mp4](samples/converted/all-4-creators-grid.mp4)
+
+The samples sit outside the skill folders on purpose: Gemini rejects skill uploads that contain video files.
+
+
 The skill can study a new MP4 or ZIP, index every decoded frame, and save timestamped editing observations. It recalls user feedback across projects and turns techniques with repeatable results into reusable recipes. See the [editing memory workflow](talking-shorts/references/editor-learning.md).
 
 The [Shorts editing guide](talking-shorts/references/shorts-shot-evidence.md) and [timestamped shot index](talking-shorts/references/shorts-shot-evidence.csv) cover 280 frame observations across 14 creators, selected from 280 YouTube Shorts.
@@ -54,7 +77,11 @@ These two linked source frames show the component techniques for the sample remi
 
 ## Install
 
-Put the entire [`talking-shorts/`](talking-shorts/) directory in your Codex skills folder. Use the folder containing `SKILL.md`.
+**Gemini:** use [`talking-shorts-gemini.zip`](talking-shorts-gemini.zip). In the Gemini app open Settings → Skills → Create → Upload and choose the zip. For Gemini CLI, copy the `talking-shorts-gemini/` folder to `~/.gemini/skills/`; for Antigravity, copy it to `~/.gemini/config/skills/`.
+
+**Claude / Claude Code:** upload [`talking-shorts-claude.zip`](talking-shorts-claude.zip) as a skill, or copy `talking-shorts/` to `~/.claude/skills/talking-shorts/`.
+
+**Codex:** put the entire [`talking-shorts/`](talking-shorts/) directory in your Codex skills folder.
 
 ```powershell
 $skillHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
@@ -65,7 +92,7 @@ New-Item -ItemType Directory -Force $skills | Out-Null
 Copy-Item -LiteralPath './talking-shorts' -Destination $destination -Recurse
 ```
 
-Start a new Codex turn and invoke `$talking-shorts`. Script and shot planning work from the written references. Video editing uses Python 3, OpenCV, FFmpeg, Node.js, and HyperFrames. Follow the render instructions in [SKILL.md](talking-shorts/SKILL.md).
+Script and shot planning work from the written references. Video rendering uses Python 3, OpenCV, FFmpeg, Node.js and HyperFrames. Follow the render instructions in [SKILL.md](talking-shorts/SKILL.md).
 
 ## Sample project
 
@@ -83,7 +110,9 @@ Start a new Codex turn and invoke `$talking-shorts`. Script and shot planning wo
 
 ## Repository contents
 
-- [Skill entry point](talking-shorts/SKILL.md)
+- [Skill entry point](talking-shorts/SKILL.md) · [Gemini version](talking-shorts-gemini/SKILL.md)
+- [Creator style files (14)](talking-shorts/references/creators/)
+- [Samples](samples/)
 - [Style and Remix](talking-shorts/references/style-and-remix.md)
 - [Premium editor workflow](talking-shorts/references/premium-editor.md)
 - [Multi-take story cut](talking-shorts/references/story-cut.md) for precise source-range selection, mixed footage, and a reusable edit time map.

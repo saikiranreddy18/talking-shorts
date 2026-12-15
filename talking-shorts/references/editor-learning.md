@@ -4,7 +4,7 @@
 
 Use the existing scope from the edit plan or brief. For a new brand, derive a stable key from its name. For a workspace with no brand, use the durable workspace or repo name and write that key into the edit plan. Reuse the same scope across its projects and record a separate project key for each Short. Call `python scripts/editor_memory.py --scope my-brand recall --style my-style`. For a revision, add `--project my-short`. Apply relevant approved choices and recipes. A self-review or a newly observed technique can inform a preview. Treat it as provisional until the user responds. If memory is empty, start with the current brief.
 
-Memory lives in `$CODEX_HOME/talking-shorts-data/memory.sqlite3` or `~/.codex/talking-shorts-data/memory.sqlite3`. Pass `--db` to keep it on a project-owned drive or make its location explicit. Use separate scopes for separate brands. Store practical notes and hashed render identities. Keep source video, private paths, transcripts, and account data in the project. When moving machines, carry the database to the new location and reuse the scope key.
+Memory lives in `$TALKING_SHORTS_HOME/memory.sqlite3` or `~/.talking-shorts/memory.sqlite3` (works the same in Gemini, Claude and Codex). Pass `--db` to keep it on a project-owned drive or make its location explicit. Use separate scopes for separate brands. Store practical notes and hashed render identities. Keep source video, private paths, transcripts, and account data in the project. When moving machines, carry the database to the new location and reuse the scope key.
 
 ## Learn from a new reference video
 

@@ -11,7 +11,15 @@ Use creator references to guide story structure, editing rhythm, and visual tech
 
 For a new Short, open with **“Do you want to choose a style or remix two styles?”** Use selectable options when available. If the user already gave their style choice or is continuing an edit, carry that choice forward. Follow [Style and Remix](references/style-and-remix.md) to present options, develop the topic into a script, and record the chosen visual rules. Then follow the [premium editor workflow](references/premium-editor.md) through capture, asset requests, footage review, preview, and delivery. For a visual study or shots-only request, use the [shot and animation workflow](references/professional-tech-entertainment.md). For creator research, use the [Shorts study protocol](references/shorts-research.md). For the 14 reference creators, use [observed Shorts shots](references/shorts-shot-evidence.md) to choose composition, caption placement, and editing rhythm. For a close timing match, inspect the relevant source sequence before setting animation cues.
 
-The user is a creator, not a developer: do the work, ask only for what is truly needed, keep replies short. Paths are relative to this skill's folder. Needs Python 3 with `opencv-python-headless`, ffmpeg, Node 18+ and the HyperFrames skills (`npx skills add heygen-com/hyperframes`). Read `/hyperframes` before the first render.
+The user is a creator, not a developer: do the work, ask only for what is truly needed, keep replies short. Paths are relative to this skill's folder.
+
+## Works in Gemini (Spark tasks), Claude and Codex
+- The 14 creator styles live in `references/creators/<creator>.md` (one file per creator, measured from 20 of their Shorts) and in the `STYLES` presets inside `scripts/build.py`. Always read the chosen creator's file before writing the script.
+- Scripts and plans need nothing but this folder. Editing needs Python 3 with `opencv-python-headless` and ffmpeg. Rendering the final video uses HyperFrames (Node 18+, `npx hyperframes …`).
+- **In Gemini:** scripts bundled in a skill cannot reach the internet, so this skill never tries to install anything itself. Check first: run `npx hyperframes --version` and `ffmpeg -version` in the task's computer. If both work, edit and render as below. If not, still deliver everything else (ideas, script, director's sheet, edit plan, `<name>_plan.json` and the built HyperFrames project folder from `scripts/build.py`) and tell the user in one line that rendering needs HyperFrames on that computer.
+- Fonts and sound effects are not bundled in the Gemini copy: `build.py` writes its own sound effects, and falls back to system fonts unless Anton / Instrument Serif / Newsreader / Noto Sans Telugu are installed.
+- When these instructions say to offer options, use buttons if the app has them, otherwise a short list the user can answer with one word.
+- If the HyperFrames skill is installed, read its instructions before the first render.
 
 ## Learn and remember across projects
 
@@ -19,9 +27,9 @@ At the start of an edit, recall the user's scope, project, and relevant style th
 
 ## 1. Niche and inspiration creator
 - Use the selected Style or Remix to guide the script and edit. For a named creator outside the catalog, verify the channel and inspect footage before attributing techniques.
-- For other niches or an explicitly requested legacy reference, read `references/creators.json`. Ask for the niche or creator if needed.
-- A creator with `"studied": 0`: study them first (`references/study-method.md`), or pick a studied one. Never guess a style.
-- For legacy references, use `references/playbooks/<creator>.md` for script, shoot, edit, graphics, captions, sound, and resources.
+- `references/creators.json` lists the 14 studied creators with their niche, language and preset. Ask for the niche or creator if needed.
+- For the chosen creator, read `references/creators/<id>.md` (measured pacing, hook, layout, captions, colours, sound) and, for the four with deep notes, also `references/playbooks/<id>.md`.
+- A creator not in the list: study them first (`references/study-method.md`) from Shorts the user supplies. Never guess a style.
 
 ## 2. Ideas: offer the best 3, the user picks one
 - Research the topic from primary sources. If the user asks to explore ideas or has left the angle open, offer up to three approaches. If the brief establishes the angle, draft the script immediately. Cover the following when presenting an idea:
@@ -52,7 +60,7 @@ At the start of an edit, recall the user's scope, project, and relevant style th
 1. Build the story cut from the selected takes. For multiple clips or an exact set of source ranges, use [the multi-take assembly workflow](references/story-cut.md). For a single take with long pauses, use `python scripts/cuts.py <raw> <name>_cut.mp4 --gap <seconds>` when automatic silence trimming suits the edit. Preserve intentional beats.
 2. Face zone: `python scripts/face_zone.py <name>_cut.mp4`.
 3. Words: `npx hyperframes transcribe <name>_cut.mp4 --model small --language te` (Telugu) or `--model small.en` (English). Fix mis-heard words, and drop the "thank you" Whisper invents over silence.
-4. Plan `<name>_plan.json` (format and types: `references/pattern-library.md`). One beat per idea at the playbook's pace, the playbook's hook, body, captions and ending, `punches`, `captions`, `sfx` and `music` set as the playbook says. Follow the approved edit plan row by row.
+4. Plan `<name>_plan.json`. For Nate Herk, Nick Automates, Varun Mayya and Vaibhav Sisinty build the layout with `"type":"panel"` overlays and that creator's caption mode — the exact positions are in their style files and in `LAYOUTS` in `scripts/build.py`. (format and types: `references/pattern-library.md`). One beat per idea at the playbook's pace, the playbook's hook, body, captions and ending, `punches`, `captions`, `sfx` and `music` set as the playbook says. Follow the approved edit plan row by row.
 5. `python scripts/build.py <plan> <project> --check`, then build. Run `npx hyperframes check --json` in the project; fix every error.
 
 ## 6. Finish and match

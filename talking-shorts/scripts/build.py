@@ -32,6 +32,83 @@ STYLES = {
     "utility-te": dict(bg="#0A1430", ink="#FFFFFF", sub="#AFC0E8", accent="#FFD400", card="#FFFFFF", cardInk="#0A1430",
                        chipBg="#FFD400", chipInk="#000000", chipHi="#0A1430", head="Poppins", body="Poppins", serif="Playfair Display",
                        numFont="Poppins", hl="rgba(255,212,0,.6)"),
+    # Nate Herk-like: dark studio, white UI cards on top, one-word italic serif caps captions
+    "nate": dict(bg="#101010", ink="#FFFFFF", sub="#A8A8A8", accent="#C8F04A", card="#FFFFFF", cardInk="#111111",
+                 chipBg="rgba(0,0,0,.0)", chipInk="#FFFFFF", chipHi="#C8F04A", head="Inter", body="Inter", serif="Instrument Serif",
+                 numFont="Inter", hl="rgba(200,240,74,.45)"),
+    # Nick Automates-like: light grey, flat screens, one blue highlight
+    "nick": dict(bg="#ECECEC", ink="#111111", sub="#666666", accent="#2F6BFF", card="#FFFFFF", cardInk="#111111",
+                 chipBg="#2F6BFF", chipInk="#FFFFFF", chipHi="#2F6BFF", head="Inter", body="Inter", serif="Newsreader",
+                 numFont="Inter", hl="rgba(47,107,255,.25)"),
+    # Cleo Abram-like: deep space/3D explainer, neon green accent, bold labels in scene
+    "cleo": dict(bg="#06121C", ink="#FFFFFF", sub="#9FB4C4", accent="#B6FF3B", card="#0E2233", cardInk="#FFFFFF",
+                 chipBg="#B6FF3B", chipInk="#06121C", chipHi="#B6FF3B", head="Inter", body="Inter", serif="Newsreader",
+                 numFont="Inter", hl="rgba(182,255,59,.35)"),
+    # Gohar Khan-like: cinematic skit, minimal clean white lowercase text
+    "gohar": dict(bg="#1A1A1A", ink="#FFFFFF", sub="#D0D0D0", accent="#FFFFFF", card="#FFFFFF", cardInk="#111111",
+                  chipBg="rgba(0,0,0,.0)", chipInk="#FFFFFF", chipHi="#FFFFFF", head="Inter", body="Inter", serif="Instrument Serif",
+                  numFont="Inter", hl="rgba(255,255,255,.25)"),
+    # Vinh Giang-like: warm podcast, rounded white caption box with emoji
+    "vinh": dict(bg="#2A1E18", ink="#111111", sub="#E8DCCF", accent="#2F7DF6", card="#FFFFFF", cardInk="#111111",
+                 chipBg="#FFFFFF", chipInk="#111111", chipHi="#2F7DF6", head="Inter", body="Inter", serif="Newsreader",
+                 numFont="Inter", hl="rgba(47,125,246,.3)"),
+    # ByteByteGo-like: navy diagram panel, colour-coded boxes, green/yellow caption lane
+    "bytebytego": dict(bg="#0B1020", ink="#FFFFFF", sub="#9AA7C7", accent="#2FD27A", card="#141B33", cardInk="#FFFFFF",
+                       chipBg="#2FD27A", chipInk="#0B1020", chipHi="#FFD23F", head="Inter", body="Inter", serif="Newsreader",
+                       numFont="Inter", hl="rgba(47,210,122,.3)"),
+    # iFixit-like: white bench, macro, small white sentence captions, blue accent
+    "ifixit": dict(bg="#F4F4F4", ink="#111111", sub="#5E5E5E", accent="#0071CE", card="#FFFFFF", cardInk="#111111",
+                   chipBg="rgba(0,0,0,.65)", chipInk="#FFFFFF", chipHi="#0071CE", head="Inter", body="Inter", serif="Newsreader",
+                   numFont="Inter", hl="rgba(0,113,206,.25)"),
+    # The Tech Chap-like: colourful product sets, white spec/price cards with pink accent
+    "techchap": dict(bg="#C8102E", ink="#FFFFFF", sub="#FFE3E8", accent="#FF4FA3", card="#FFFFFF", cardInk="#111111",
+                     chipBg="#FFFFFF", chipInk="#111111", chipHi="#FF4FA3", head="Inter", body="Inter", serif="Newsreader",
+                     numFont="Inter", hl="rgba(255,79,163,.3)"),
+    # Veritasium-like: street interview, blue word boxes, minimal animations on black
+    "veritasium": dict(bg="#000000", ink="#FFFFFF", sub="#BDBDBD", accent="#2F80ED", card="#FFFFFF", cardInk="#111111",
+                       chipBg="#2F80ED", chipInk="#FFFFFF", chipHi="#2F80ED", head="Inter", body="Inter", serif="Newsreader",
+                       numFont="Inter", hl="rgba(47,128,237,.35)"),
+    # Y Combinator-like: red studio interview, white lower-third with orange rule
+    "yc": dict(bg="#7A1A12", ink="#FFFFFF", sub="#F3D3CC", accent="#F26625", card="#FFFFFF", cardInk="#111111",
+               chipBg="#FFFFFF", chipInk="#111111", chipHi="#F26625", head="Inter", body="Inter", serif="Newsreader",
+               numFont="Inter", hl="rgba(242,102,37,.3)"),
+}
+
+def synth_sfx(name, path):
+    """Write a short sound effect as WAV with the standard library only (used when the bundled mp3s are absent)."""
+    import math, random, struct, wave
+    sr = 44100
+    k = name.split(".")[0]
+    dur = {"pop": .18, "whoosh-short": .4, "whoosh": .6, "click-soft": .06, "impact-bass-1": .9, "key-press": .05}.get(k, .3)
+    n = int(sr * dur); out = []; rnd = random.Random(7); lp = 0.0
+    for i in range(n):
+        t = i / sr; env = math.sin(math.pi * min(1, t / dur)) if "whoosh" in k else math.exp(-t * (40 if k in ("click-soft", "key-press") else 12 if k == "pop" else 4))
+        if "whoosh" in k:
+            lp += (rnd.uniform(-1, 1) - lp) * (0.02 + 0.25 * t / dur); v = lp * 2.2
+        elif k == "pop":
+            v = math.sin(2 * math.pi * (900 - 2500 * t) * t)
+        elif k == "impact-bass-1":
+            v = math.sin(2 * math.pi * (70 - 30 * t) * t) + .15 * rnd.uniform(-1, 1) * math.exp(-t * 30)
+        else:
+            v = rnd.uniform(-1, 1) * .6 + math.sin(2 * math.pi * 2200 * t) * .4
+        out.append(max(-1, min(1, v * env * .8)))
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(b"".join(struct.pack("<h", int(x * 32000)) for x in out))
+
+
+# Measured layouts (fractions of a 1080x1920 frame) from full-resolution frames of each creator's Shorts.
+# panel = [x, y, w, h] of the evidence area; face = [x, y, w, h] window the speaker is moved into;
+# cap = caption top in split mode, cap_full = caption top when the visual fills the frame.
+LAYOUTS = {
+    "nate-herk": dict(bg="#ECEAE6", bg_dark="#0B0F17", panel=[.09, .11, .82, .36], face=[0, .615, 1, .385], face_round=[.09, .09, 0, 0],
+                      cap=.49, cap_full=.72, title_y=.08, border=None, handles=False),
+    "nick-automates": dict(bg="#ECECEA", bg_dark="#141414", panel=[.08, .255, .84, .25], face=[.10, .70, .80, .30], face_round=[.012, .012, .012, .012],
+                           cap=.545, cap_full=.67, title_y=.135, border="#2F6BFF", handles=True),
+    "varun-mayya": dict(bg="#000000", bg_dark="#000000", panel=[0, 0, 1, .5], face=[0, .5, 1, .5], face_round=[0, 0, 0, 0],
+                        cap=.475, cap_full=.70, title_y=.40, border=None, handles=False),
+    "vaibhav-sisinty": dict(bg="#0B0B0C", bg_dark="#0B0B0C", panel=[.05, .095, .90, .30], face=[0, .52, 1, .48], face_round=[0, 0, 0, 0],
+                            cap=.435, cap_full=.62, title_y=.055, border=None, handles=False),
 }
 
 FULL = {"pip", "checklist", "broll", "chapter", "title-word", "diagram", "bars", "donut", "waffle", "phone", "before-after", "endcard", "counter-full", "gauge"}
@@ -39,6 +116,8 @@ TELUGU = re.compile(r"[ఀ-౿]")
 
 
 def is_full(o):
+    if o["type"] == "panel":
+        return o.get("variant") == "full"
     return o["type"] in FULL or (o["type"] == "counter" and o.get("full", True))
 
 
@@ -548,6 +627,142 @@ class Builder:
         self.js.append(f"tl.fromTo('#{oid} .ec',{{opacity:0}},{{opacity:1,duration:.2}},{s:.3f});")
         self.js.append(f"tl.fromTo('#{oid} .ec > *',{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4,stagger:.12,ease:'power3.out'}},{s:.3f});")
 
+    # ---------- creator layouts: Nate Herk, Nick Automates, Varun Mayya, Vaibhav Sisinty ----------
+    def layout(self):
+        return LAYOUTS.get(self.p.get("creator", ""), LAYOUTS["varun-mayya"])
+
+    def face_window(self, win, rnd, s, e, fill=.58):
+        """Move the speaker into a window: clip #spk to the window and shift/scale #spkz so the face sits inside it."""
+        W, H = self.W, self.H
+        fx, fy, fw, fh = self.face
+        fcx, fcy = (fx + fw / 2) * W, (fy + fh / 2) * H
+        wx, wy, ww, wh = win
+        sc = max(ww, min(1.6, (ww * W * fill) / max(1, fw * W * 1.9)))  # never smaller than the window, so the footage always fills it
+        tx, ty = (wx + ww / 2) * W - fcx, (wy + wh * .48) * H - fcy
+        # keep the scaled footage covering the whole window (transform origin is the face centre)
+        lo_x, hi_x = (wx + ww) * W - (fcx + (W - fcx) * sc), wx * W - (fcx - fcx * sc)
+        lo_y, hi_y = (wy + wh) * H - (fcy + (H - fcy) * sc), wy * H - (fcy - fcy * sc)
+        tx = min(max(tx, lo_x), hi_x) if lo_x <= hi_x else tx
+        ty = min(max(ty, lo_y), hi_y) if lo_y <= hi_y else ty
+        top, right, bot, left = round(wy * H), round((1 - wx - ww) * W), round((1 - wy - wh) * H), round(wx * W)
+        r = [round(x * W) for x in rnd]
+        clip = f"inset({top}px {right}px {bot}px {left}px round {r[0]}px {r[1]}px {r[2]}px {r[3]}px)"
+        self.js.append(f"tl.set('#spk',{{zIndex:20}},{s:.3f});")
+        self.js.append(f"tl.to('#spk',{{clipPath:'{clip}',duration:.32,ease:'power3.out'}},{s:.3f});")
+        self.js.append(f"tl.to('#spkz',{{x:{tx:.0f},y:{ty:.0f},scale:{sc:.3f},duration:.32,ease:'power3.out'}},{s:.3f});")
+        back = max(s + .4, e - .28)
+        self.js.append(f"tl.to('#spk',{{clipPath:'inset(0px 0px 0px 0px round 0px 0px 0px 0px)',duration:.28,ease:'power2.in'}},{back:.3f});")
+        self.js.append(f"tl.to('#spkz',{{x:0,y:0,scale:1,duration:.28,ease:'power2.in'}},{back:.3f});")
+        self.js.append(f"tl.set('#spk',{{zIndex:'auto'}},{e:.3f});")
+
+    def p_panel(self, ov):
+        """Creator-exact split/full layouts. Fields: variant ('split'|'full'), src (image/video) or card {kicker,title,body,number},
+        title + title_box (two-line hook title), dark (bool), label, frame (corner brackets), quote, name (big serif name super)."""
+        L, S, W, H = self.layout(), self.S, self.W, self.H
+        cr = self.p.get("creator", "")
+        s, e = float(ov["start"]), float(ov["end"])
+        full = ov.get("variant") == "full"
+        dark = ov.get("dark", cr in ("varun-mayya", "vaibhav-sisinty"))
+        bgc = L["bg_dark"] if dark else L["bg"]
+        acc = self.p.get("accent", S["accent"])
+        ink = "#FFFFFF" if dark else "#111111"
+        px = lambda f, a="x": round(f * (W if a == "x" else H))
+        bgfx = ""
+        if cr == "nick-automates" and not dark:  # graph-paper desk with faint arcs
+            bgfx = ("background-image:linear-gradient(rgba(0,0,0,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.055) 1px,transparent 1px),"
+                    "radial-gradient(circle at 15% 20%,transparent 38%,rgba(0,0,0,.05) 38.2%,transparent 38.6%);background-size:54px 54px,54px 54px,100% 100%;")
+        elif cr == "nate-herk" and not dark:
+            bgfx = "background-image:radial-gradient(120% 70% at 50% 0%,#f6f4f1,#e3e0db);"
+        elif cr == "vaibhav-sisinty":
+            bgfx = "background-image:radial-gradient(110% 70% at 50% 18%,#1a1512,#0b0b0c);"
+        bg = f'<div style="position:absolute;inset:0;background:{bgc};{bgfx}"></div>'
+        self.host(dict(ov, type="panel-bg"), bg, 10, full=False)
+        # evidence area
+        x, y, w, h = L["panel"]
+        if full:
+            y, h = (.16, .50) if cr != "varun-mayya" else (0, 1)
+        box = ""
+        if ov.get("src"):
+            fit = "cover" if (cr == "varun-mayya" and not full) else "contain"
+            m = self.media(ov["src"], "fill", f'style="width:100%;height:100%;object-fit:{fit}"')
+            frame = ""
+            if cr == "nate-herk":
+                frame = f"border-radius:{px(.028)}px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28){';outline:3px solid #3B82F6;outline-offset:-3px' if dark else ''}"
+            elif cr == "nick-automates":
+                frame = f"border-radius:{px(.012)}px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)"
+            elif cr == "vaibhav-sisinty":
+                frame = "overflow:hidden"
+            box = f'<div class="pm" style="position:absolute;left:{px(x)}px;top:{px(y,"y")}px;width:{px(w)}px;height:{px(h,"y")}px;{frame}">{m}</div>'
+            if cr == "vaibhav-sisinty" and ov.get("frame", True):
+                b = lambda pos: f'<div style="position:absolute;width:{px(.06)}px;height:{px(.06)}px;border:0 solid {acc};{pos}"></div>'
+                k = px(.012)
+                box += (f'<div style="position:absolute;left:{px(x)-k}px;top:{px(y,"y")-k}px;width:{px(w)+2*k}px;height:{px(h,"y")+2*k}px">'
+                        + b("left:0;top:0;border-left-width:5px;border-top-width:5px") + b("right:0;top:0;border-right-width:5px;border-top-width:5px")
+                        + b("left:0;bottom:0;border-left-width:5px;border-bottom-width:5px") + b("right:0;bottom:0;border-right-width:5px;border-bottom-width:5px") + "</div>")
+            if cr == "nick-automates" and L["handles"]:
+                box += self.handles(x, y, w, h, L["border"])
+        elif ov.get("card"):
+            c = ov["card"]
+            cbg, cink = ("#12161F", "#FFFFFF") if dark else ("#FFFFFF", "#111111")
+            num = f'<div style="font:800 {px(.13)}px Inter;letter-spacing:-.03em;margin:.1em 0">{esc(c["number"])}</div>' if c.get("number") else ""
+            kick = f'<div style="font:600 {px(.026)}px Inter;letter-spacing:.14em;text-transform:uppercase;opacity:.6">{esc(c["kicker"])}</div>' if c.get("kicker") else ""
+            ttl = f'<div style="font:800 {px(.062)}px Inter;line-height:1.08;letter-spacing:-.02em">{esc(c.get("title",""))}</div>' if c.get("title") else ""
+            body = f'<div style="font:400 {px(.036)}px Inter;line-height:1.35;opacity:.8;margin-top:.5em">{esc(c.get("body",""))}</div>' if c.get("body") else ""
+            border = "border:3px solid #3B82F6;box-shadow:0 0 40px rgba(59,130,246,.35)" if (dark and cr == "nate-herk") else "box-shadow:0 18px 50px rgba(0,0,0,.18)"
+            box = (f'<div class="pm" style="position:absolute;left:{px(x+.03)}px;top:{px(y+.02,"y")}px;width:{px(w-.06)}px;background:{cbg};color:{cink};'
+                   f'border-radius:{px(.03)}px;padding:{px(.05)}px;box-sizing:border-box;{border}">{kick}{ttl}{num}{body}</div>')
+            if cr == "nick-automates":
+                box += self.handles(x + .03, y + .02, w - .06, h - .02, L["border"])
+        # hook title (two lines: plain line + coloured box line)
+        tt = ""
+        if ov.get("title"):
+            ty = L["title_y"]
+            if cr == "nate-herk":
+                boxc = ov.get("box_color", "#E5487C")
+                tt = (f'<div class="tt" style="position:absolute;left:0;right:0;top:{px(ty,"y")}px;text-align:center;color:{ink}">'
+                      f'<div style="font:800 {px(.064)}px Inter;letter-spacing:-.01em">{esc(ov["title"])}</div>'
+                      + (f'<div style="display:inline-block;margin-top:{px(.006,"y")}px;background:{boxc};color:#fff;font:italic 400 {px(.078)}px \'Instrument Serif\',Newsreader,serif;padding:0 {px(.02)}px">{esc(ov["title_box"])}</div>' if ov.get("title_box") else "")
+                      + "</div>")
+            elif cr == "nick-automates":
+                tt = (f'<div class="tt" style="position:absolute;left:0;right:0;top:{px(ty,"y")}px;text-align:center;color:{ink}">'
+                      f'<div style="font:800 {px(.058)}px Inter;letter-spacing:-.015em">{esc(ov["title"])}</div>'
+                      + (f'<div style="display:inline-block;margin-top:{px(.004,"y")}px;background:{L["border"]};color:#fff;font:800 {px(.058)}px Inter;padding:{px(.004,"y")}px {px(.022)}px;border-radius:{px(.012)}px">{esc(ov["title_box"])}</div>' if ov.get("title_box") else "")
+                      + "</div>")
+                if L["handles"]:
+                    y = L["panel"][1]
+            elif cr == "vaibhav-sisinty":
+                kw = re.sub(r"\*([^*]+)\*", lambda m: f'<span style="color:#E5484D">{m.group(1)}</span>', esc(ov["title"]))
+                tt = f'<div class="tt" style="position:absolute;left:0;right:0;top:{px(ty,"y")}px;text-align:center;color:#fff;font:700 {px(.056)}px Inter">{kw}</div>'
+            else:  # varun: big white serif name / title on the seam
+                tt = f'<div class="tt" style="position:absolute;left:{px(.05)}px;right:{px(.05)}px;top:{px(L["title_y"],"y")}px;color:#fff;font:600 {px(.12)}px Newsreader,\'Playfair Display\',serif;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.6)">{esc(ov["title"])}</div>'
+        lab = ""
+        if ov.get("label") and cr == "vaibhav-sisinty":
+            lab = f'<div style="position:absolute;left:{px(.05)}px;top:{px(L["title_y"],"y")}px;font:600 {px(.026)}px Inter;letter-spacing:.16em;color:{acc};text-transform:uppercase">&#9679; {esc(ov["label"])}</div>'
+        quote = ""
+        if ov.get("quote"):
+            qy = L["cap"] if not full else .70
+            quote = (f'<div class="qt" style="position:absolute;left:{px(.06)}px;right:{px(.06)}px;top:{px(qy,"y")}px;text-align:center;color:#fff;'
+                     f'font:italic 400 {px(.085)}px \'Instrument Serif\',Newsreader,serif;line-height:1.05">{esc(ov["quote"])}</div>')
+        oid, s, e = self.host(dict(ov, type="panel"), box + tt + lab + quote, 25, full=full)
+        self.js.append(f"tl.fromTo('#{oid} .pm',{{y:40,scale:.96,opacity:0}},{{y:0,scale:1,opacity:1,duration:.3,ease:'power3.out'}},{s:.3f});")
+        self.js.append(f"tl.fromTo('#{oid} .tt',{{y:-20,opacity:0}},{{y:0,opacity:1,duration:.25,ease:'power2.out'}},{s:.3f});")
+        if ov.get("src"):
+            self.js.append(f"tl.fromTo('#{oid} .pm .fill',{{scale:1}},{{scale:{ov.get('push',1.04)},duration:{e-s:.2f},ease:'none'}},{s:.3f});")
+        rect = [x, y, w, h]
+        self.rects.append((s, e, rect))
+        if not full:
+            self.face_window(L["face"], L["face_round"], s, e)
+            if L["handles"]:
+                fx_, fy_, fw_, fh_ = L["face"]
+                self.host(dict(ov, type="panel-frame"), f'<div style="position:absolute;left:{px(fx_)}px;top:{px(fy_,"y")}px;width:{px(fw_)}px;height:{px(fh_,"y")}px;border:3px solid {L["border"]};box-sizing:border-box"></div>' + self.handles(fx_, fy_, fw_, fh_, L["border"]), 30)
+
+    def handles(self, x, y, w, h, col):
+        """Figma-style selection handles (Nick Automates signature)."""
+        W, H, k = self.W, self.H, 16
+        pts = [(x, y), (x + w / 2, y), (x + w, y), (x, y + h / 2), (x + w, y + h / 2), (x, y + h), (x + w / 2, y + h), (x + w, y + h)]
+        out = f'<div style="position:absolute;left:{round(x*W)}px;top:{round(y*H)}px;width:{round(w*W)}px;height:{round(h*H)}px;border:2px solid {col};box-sizing:border-box"></div>'
+        return out + "".join(f'<div style="position:absolute;left:{round(px_*W)-k//2}px;top:{round(py*H)-k//2}px;width:{k}px;height:{k}px;background:#fff;border:2px solid {col};box-sizing:border-box"></div>' for px_, py in pts)
+
     def p_split(self, ov):
         """Top half: a visual or a title; bottom half: the speaker (video moved down, face kept whole)."""
         S = self.S
@@ -668,13 +883,23 @@ class Builder:
             cx, cy = self.face[0] + self.face[2] / 2, self.face[1] + self.face[3] / 2
             H0 = [cx + (hx - cx) * z, cy + (hy - cy) * z, hw * z, hh * z]
             def clear(yy):
-                if yy < .1 or yy + band > .76:
+                if yy < .1 or yy + band > .80:
                     return False
+                if self.p.get("creator") in LAYOUTS:
+                    return True
                 if not split and not self.full_at(s) and yy < H0[1] + H0[3] and yy + band > H0[1]:
                     return False
                 return not any(rs < e and re_ > s and r[1] < yy + band and r[1] + r[3] > yy for rs, re_, r in self.rects)
-            if split:
+            panel = next((o for o in self.p["overlays"] if o["type"] == "panel" and o["start"] <= s < o["end"]), None)
+            if panel is not None and (panel.get("quote")):
+                continue  # the pull-quote already says it
+            if panel is not None:
+                Lc = self.layout()
+                cands = [Lc["cap_full"] if panel.get("variant") == "full" else Lc["cap"]]
+            elif split:
                 cands = [.43]
+            elif self.p.get("creator") in LAYOUTS and mode in ("nate", "nick", "chip", "serif") and not self.full_at(s):
+                cands = [{"nate": .74, "nick": .66, "chip": .70, "serif": .72}[mode]]  # face-only shot: caption sits over the chest, as they do
             elif self.full_at(s):
                 cands = [.62]
             else:
@@ -694,6 +919,19 @@ class Builder:
                 st = f"font:italic 400 {round(self.W*.078)}px '{self.S["serif"]}',{tfont(txt,'Inter')};color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.7)"
                 acc = self.p.get("accent", self.S["accent"])
                 inner = re.sub(r"\*([^*]+)\*", lambda m: f'<span style="color:{acc}">{m.group(1)}</span>', esc(txt))
+            elif mode == "nate":  # ONE word, ALL CAPS, condensed italic serif; *word* in orange
+                pan = next((o for o in self.p["overlays"] if o["type"] == "panel" and o["start"] <= s < o["end"]), None)
+                darkbg = (pan is None) or pan.get("dark")
+                col = "#FFFFFF" if darkbg else "#111111"
+                sh = "text-shadow:0 4px 20px rgba(0,0,0,.55);" if darkbg else ""
+                st = f"font:italic 400 {round(self.W*.092)}px 'Instrument Serif',Newsreader,serif;color:{col};text-transform:uppercase;letter-spacing:-.01em;line-height:1;{sh}"
+                inner = re.sub(r"\*([^*]+)\*", lambda m: f'<span style="color:#E8733A">{m.group(1)}</span>', esc(txt))
+            elif mode == "nick":  # bold sans lowercase; *word* in a blue box
+                pan = next((o for o in self.p["overlays"] if o["type"] == "panel" and o["start"] <= s < o["end"]), None)
+                col = "#111111" if (pan is not None and not pan.get("dark")) else "#FFFFFF"
+                sh = "" if col == "#111111" else "text-shadow:0 3px 14px rgba(0,0,0,.6);"
+                st = f"font:800 {round(self.W*.074)}px {tfont(txt,'Inter')};color:{col};letter-spacing:-.02em;{sh}"
+                inner = re.sub(r"\*([^*]+)\*", lambda m: f'<span style="background:#2F6BFF;color:#fff;padding:0 .18em;border-radius:.16em">{m.group(1)}</span>', esc(txt))
             elif mode == "bold":
                 st = f"font:900 {round(self.W*.07)}px {tfont(txt,'Inter')};color:#fff;text-transform:uppercase;-webkit-text-stroke:3px #000;paint-order:stroke"
                 inner = esc(txt)
@@ -716,7 +954,7 @@ class Builder:
         lib = {"pop": ("pop.mp3", .72, .35), "whoosh": ("whoosh-short.mp3", .57, .4), "whoosh2": ("whoosh.mp3", .57, .32),
                "click": ("click-soft.mp3", .37, .45), "impact": ("impact-bass-1.mp3", 2.1, .35), "key": ("key-press.mp3", .43, .3)}
         kind = {"card": "pop", "article": "pop", "logos": "pop", "chip": "click", "fact": "pop", "badge": "pop", "headline": "whoosh",
-                "counter": "key", "split": "whoosh", "full": "whoosh"}
+                "counter": "key", "split": "whoosh", "full": "whoosh", "panel": "whoosh"}
         used, last, n = set(), -9, 0
         for k, t in sorted(self.events, key=lambda x: x[1]):
             key = kind.get(k)
@@ -725,6 +963,8 @@ class Builder:
             if key == "whoosh" and n % 2:
                 key = "whoosh2"  # rotate takes so it never sounds like a template
             f, d, vol = lib[key]
+            if not os.path.exists(os.path.join(SKILL, "assets", "sfx", f)):
+                f = f[:-4] + ".wav"  # bundled mp3 missing (Gemini upload): a synthesized wav is written at build time
             n += 1
             last = t
             used.add(f)
@@ -739,7 +979,7 @@ class Builder:
         types = {"card": self.p_card, "article": self.p_article, "chip": self.p_chip, "fact": self.p_fact, "badge": self.p_badge,
                  "headline": self.p_headline, "counter": self.p_counter, "gauge": self.p_gauge, "donut": self.p_donut, "chapter": self.p_chapter,
                  "title-word": self.p_title_word, "diagram": self.p_diagram, "bars": self.p_bars, "waffle": self.p_waffle, "broll": self.p_broll,
-                 "phone": self.p_phone, "before-after": self.p_before_after, "punch": self.p_punch, "quote": self.p_quote, "checklist": self.p_checklist, "pip": self.p_pip, "logos": self.p_logos, "endcard": self.p_endcard, "split": self.p_split}
+                 "phone": self.p_phone, "before-after": self.p_before_after, "punch": self.p_punch, "quote": self.p_quote, "checklist": self.p_checklist, "pip": self.p_pip, "logos": self.p_logos, "endcard": self.p_endcard, "split": self.p_split, "panel": self.p_panel}
         ends = [o["start"] for o in self.p["overlays"] if o["type"] == "endcard"]
         if ends:
             for o in self.p["overlays"]:
@@ -785,9 +1025,18 @@ class Builder:
         if getattr(self, "sfx_used", None):
             os.makedirs(os.path.join(self.out, "assets", "sfx"), exist_ok=True)
             for f in self.sfx_used | {"CREDITS.md"}:
-                shutil.copyfile(os.path.join(SKILL, "assets", "sfx", f), os.path.join(self.out, "assets", "sfx", f))
+                src = os.path.join(SKILL, "assets", "sfx", f)
+                dst = os.path.join(self.out, "assets", "sfx", f)
+                if os.path.exists(src):
+                    shutil.copyfile(src, dst)
+                elif f.endswith(".wav"):
+                    synth_sfx(f, dst)
         for f in ("InstrumentSerif-Regular.ttf", "InstrumentSerif-Italic.ttf", "NotoSansTelugu.ttf", "Newsreader-Italic.ttf", "Newsreader-Regular.ttf", "Anton-Regular.ttf"):
-            shutil.copyfile(os.path.join(SKILL, "assets", "fonts", f), os.path.join(self.out, "assets", "fonts", f))
+            src = os.path.join(SKILL, "assets", "fonts", f)
+            if os.path.exists(src):
+                shutil.copyfile(src, os.path.join(self.out, "assets", "fonts", f))
+            else:
+                self.warn.append(f"font {f} not bundled; install it on the render machine or the browser falls back to a system font")
         fonts = ("@font-face{font-family:'Anton';src:url('assets/fonts/Anton-Regular.ttf')}"
                  "@font-face{font-family:'Newsreader';src:url('assets/fonts/Newsreader-Italic.ttf');font-style:italic;font-weight:200 800}"
                  "@font-face{font-family:'Newsreader';src:url('assets/fonts/Newsreader-Regular.ttf');font-style:normal;font-weight:200 800}"

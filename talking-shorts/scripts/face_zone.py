@@ -4,7 +4,7 @@
 Usage: python face_zone.py VIDEO [--samples 16]
 Prints JSON: {"width","height","duration","fps","face":[x,y,w,h],"head":[x,y,w,h],"moves":bool}
 All boxes are fractions of the frame. "head" adds room for hair and chin.
-Needs: pip install opencv-python-headless (uses the bundled YuNet face model, MIT)
+Needs: pip install opencv-python-headless (uses the bundled YuNet face model if present, else OpenCV's Haar detector)
 """
 import json, os, sys
 import cv2
@@ -19,15 +19,20 @@ def main():
     W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
     frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-    det = cv2.FaceDetectorYN.create(MODEL, "", (W, H), 0.7)
+    det = cv2.FaceDetectorYN.create(MODEL, "", (W, H), 0.7) if os.path.exists(MODEL) else None
+    haar = None if det else cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
     boxes = []
     for i in range(n):
         cap.set(cv2.CAP_PROP_POS_FRAMES, int(frames * (i + .5) / n))
         ok, fr = cap.read()
         if not ok:
             continue
-        det.setInputSize((fr.shape[1], fr.shape[0]))
-        _, f = det.detect(fr)
+        if det is not None:
+            det.setInputSize((fr.shape[1], fr.shape[0]))
+            _, f = det.detect(fr)
+        else:  # no bundled model (e.g. Gemini upload): OpenCV's built-in Haar detector
+            r = haar.detectMultiScale(cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY), 1.1, 5, minSize=(int(W * .08), int(W * .08)))
+            f = [list(b) for b in r] if len(r) else None
         if f is not None and len(f):
             x, y, w, h = max((r[:4] for r in f), key=lambda b: b[2] * b[3])
             boxes.append((float(x) / W, float(y) / H, float(w) / W, float(h) / H))

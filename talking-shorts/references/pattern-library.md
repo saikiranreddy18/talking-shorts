@@ -14,7 +14,7 @@
   ]
 }
 ```
-- `creator` picks the look (palette, fonts) and the cutaway limit from `creators.json`. `style` can override the look: `mono`, `editorial`, `print` or `utility-te`.
+- `creator` picks the look (palette, fonts) and the cutaway limit from `creators.json`. `style` can override the look: `mono`, `editorial`, `print`, `print-blue`, `utility-te`, `nate`, `nick`, `cleo`, `gohar`, `vinh`, `bytebytego`, `ifixit`, `techchap`, `veritasium` or `yc` (one per creator; see `references/creators.json`).
 - `face` comes straight from `scripts/face_zone.py`.
 - Times are seconds in the speaker's video, taken from the transcript's word times. Start an overlay on the first word of the idea and end it after the idea's last word.
 - Telugu text switches to Noto Sans Telugu automatically.
@@ -77,3 +77,15 @@
 | the CTA at the end | `endcard` (not Varun) |
 
 Real things come from their source: screenshots, logos and footage the user supplies or that you download from the official page. Draw only abstract ideas (numbers, diagrams). No cartoon or mascot art.
+
+
+## `panel` — creator-exact layouts (Nate Herk, Nick Automates, Varun Mayya, Vaibhav Sisinty)
+Uses the measured positions in `LAYOUTS` (scripts/build.py) for the plan's `creator`. The speaker is moved into that creator's face window (clipped, scaled to fill, face kept whole) and comes back full-frame when the panel ends.
+```json
+{"type":"panel","start":0.1,"end":3.0,"src":"shot.png","title":"Claude Code","title_box":"Video studio"}
+{"type":"panel","start":5.0,"end":7.6,"card":{"kicker":"Cost per video","number":"₹0","body":"one skill, five prompts"}}
+{"type":"panel","start":7.8,"end":10.4,"variant":"full","dark":true,"card":{"title":"You built 12 videos"}}
+{"type":"panel","start":7.8,"end":10.4,"src":"prompt.png","label":"Prompt 01","quote":"It costs zero rupees."}
+```
+Fields: `src` image/video or `card` {kicker,title,number,body}; `variant` split (default) or full; `dark`; `title` + `title_box` (hook); `label`, `quote`, `frame` (Vaibhav); `title` = big serif name super (Varun).
+Caption modes to pair: Nate `nate` (group 1), Nick `nick` (group 2), Varun `chip` (group 3), Vaibhav `serif` (group 3). `*word*` marks the accent word.

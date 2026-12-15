@@ -51,7 +51,7 @@ def eligible_edits(conn, scope, technique):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    default = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "talking-shorts-data" / "memory.sqlite3"
+    default = Path(os.environ.get("TALKING_SHORTS_HOME") or Path.home() / ".talking-shorts") / "memory.sqlite3"
     parser.add_argument("--db", type=Path, default=default)
     parser.add_argument("--scope", required=True, help="Stable creator or workspace key")
     modes = parser.add_subparsers(dest="mode", required=True)
