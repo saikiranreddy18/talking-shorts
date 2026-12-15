@@ -1,10 +1,10 @@
-# Talking Shorts — install
+# Talking Shorts (Gemini version) — install
 
 Upload this folder (or the zip of it) as a skill. `SKILL.md` sits at the top of the folder.
 
 - **Gemini (Spark tasks):** gemini.google.com → Settings → Skills → Create → Upload → choose the `.zip`.
 - **Gemini CLI:** `gemini skills install <path-to-folder>`
-- **Antigravity:** copy the folder to `~/.gemini/config/skills/talking-shorts/`
+- **Antigravity:** copy the folder to `~/.gemini/config/skills/talking-shorts-gemini/`
 - **Claude Code:** copy to `~/.claude/skills/talking-shorts/`
 - **Codex:** copy to `~/.codex/skills/talking-shorts/`
 
